@@ -1,0 +1,10 @@
+{
+  "name": "Crypto-Hotel: Neon Empire Cognitive Lite",
+  "short_name": "NeonSpire",
+  "description": "Lightweight cognitive cyberpunk hotel. Owner-only crypto mining.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0a12",
+  "theme_color": "#00f0ff",
+  "icons": []
+}
