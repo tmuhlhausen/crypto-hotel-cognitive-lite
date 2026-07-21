@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Crypto-Hotel: Neon Empire — Cognitive Lite</title>
+  <meta name="description" content="Lightweight cognitive cyberpunk hotel social simulation. Owner-only crypto mining background process. Fully client-side, zero external dependencies beyond browser." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+</head>
+<body>
+  <div id="boot-screen">
+    <div class="boot-logo">NEON EMPIRE</div>
+    <div class="boot-sub">Cognitive Sovereign Edition • Lightweight</div>
+    <div class="boot-status" id="boot-status">Initializing cognitive core...</div>
+    <div class="boot-bar"><div class="boot-fill" id="boot-fill"></div></div>
+  </div>
+
+  <div id="app" class="hidden">
+    <!-- Top HUD -->
+    <header id="hud">
+      <div class="hud-left">
+        <span class="logo">◈ NEON SPIRE</span>
+        <span id="floor-label">Floor 1 • Lobby Node</span>
+      </div>
+      <div class="hud-center">
+        <div class="stat" title="In-game NEON balance">
+          <span class="label">$NEON</span>
+          <span id="neon-balance">0.00</span>
+        </div>
+        <div class="stat" title="Cognitive Coherence">
+          <span class="label">COH</span>
+          <span id="coherence">0.72</span>
+        </div>
+        <div class="stat" title="Owner Mining Hashrate (real crypto → owner only)">
+          <span class="label">OWNER HR</span>
+          <span id="owner-hashrate">0 H/s</span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <button id="btn-architect" class="hud-btn" title="Architect Mode">ARCH</button>
+        <button id="btn-agents" class="hud-btn" title="Agent Console">AGENTS</button>
+        <button id="btn-mine" class="hud-btn active" title="Owner Mining Panel">MINE</button>
+        <button id="btn-settings" class="hud-btn">⚙</button>
+      </div>
+    </header>
+
+    <!-- Main Stage -->
+    <main id="stage">
+      <canvas id="hotel-canvas"></canvas>
+      <div id="room-overlay"></div>
+    </main>
+
+    <!-- Side Panels -->
+    <aside id="panel-architect" class="side-panel hidden">
+      <h2>Architect Mode</h2>
+      <p class="hint">Claim nodes • Place furniture • Shape cognition</p>
+      <div id="furniture-catalog"></div>
+      <button id="claim-node" class="action-btn">Claim Current Node (25 $NEON)</button>
+    </aside>
+
+    <aside id="panel-agents" class="side-panel hidden">
+      <h2>Cognitive Agents</h2>
+      <div id="agent-list"></div>
+      <button id="spawn-agent" class="action-btn">Spawn New Agent (15 $NEON)</button>
+    </aside>
+
+    <aside id="panel-mine" class="side-panel">
+      <h2>Owner-Only Crypto Miner</h2>
+      <p class="warning">This background process contributes hashrate exclusively to the game owner's configured wallet. Players receive only in-game $NEON. Mining is disclosed and optional via settings.</p>
+      <div class="mine-stats">
+        <div>Status: <span id="mine-status">IDLE</span></div>
+        <div>Hashrate: <span id="mine-hr">0</span> H/s</div>
+        <div>Total Hashes: <span id="mine-total">0</span></div>
+        <div>Accepted Shares (sim): <span id="mine-shares">0</span></div>
+        <div>Owner Wallet: <code id="owner-wallet-display">CONFIGURED_AT_BUILD</code></div>
+      </div>
+      <div class="mine-controls">
+        <label><input type="checkbox" id="mine-enabled" checked /> Enable Owner Mining</label>
+        <label>Throttle: <input type="range" id="mine-throttle" min="10" max="100" value="40" /> <span id="throttle-val">40%</span></label>
+      </div>
+      <p class="hint small">Real crypto payout requires owner to set a valid pool + wallet in config.js before deployment. Default mode is safe local simulation that never leaves the browser.</p>
+    </aside>
+
+    <!-- Bottom Action Bar -->
+    <footer id="action-bar">
+      <button class="verb" data-verb="furnish">Furnish</button>
+      <button class="verb" data-verb="train">Train Agent</button>
+      <button class="verb" data-verb="stake">Stake Node</button>
+      <button class="verb" data-verb="trade">Trade</button>
+    </footer>
+
+    <!-- Toast / Notifications -->
+    <div id="toasts"></div>
+  </div>
+
+  <!-- Config is loaded first so owner wallet and mining settings are available -->
+  <script src="js/config.js"></script>
+  <script src="js/cognitive-core.js"></script>
+  <script src="js/hotel-renderer.js"></script>
+  <script src="js/agents.js"></script>
+  <script src="js/economy.js"></script>
+  <script src="js/owner-miner.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
